@@ -2235,7 +2235,7 @@ static void binder_deferred_fd_close(int fd)
 	init_task_work(&twcb->twork, binder_do_fd_close);
 	twcb->file = fget(fd); if (twcb->file) __close_fd(current->files, fd);
 	if (twcb->file)
-		task_work_add(current, &twcb->twork, true);
+		task_work_add(current, &twcb->twork, TWA_RESUME);
 	else
 		kfree(twcb);
 }
